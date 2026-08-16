@@ -1,12 +1,47 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <title>NEVO STORE - لوحة الأدمن</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - NEVO STORE</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { background: #080a0f; color: #fff; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+        .card { background: rgba(18, 24, 38, 0.85); border: 1px solid rgba(226, 232, 240, 0.2); border-radius: 16px; padding: 30px; text-align: center; width: 100%; max-width: 400px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        h2 { margin-bottom: 15px; color: #e2e8f0; }
+        input { width: 100%; padding: 12px; margin: 15px 0; border-radius: 8px; border: 1px solid rgba(226, 232, 240, 0.2); background: rgba(0,0,0,0.5); color: #fff; text-align: center; font-size: 1rem; outline: none; }
+        button { width: 100%; padding: 12px; background: linear-gradient(135deg, #e2e8f0 0%, #64748b 100%); color: #000; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; font-size: 1rem; }
+        button:hover { opacity: 0.9; }
+        .dashboard { display: none; max-width: 700px; text-align: right; }
+    </style>
 </head>
-<body style="padding: 40px; color: #fff; background: #121212;">
-  <h1>مرحباً بك في لوحة تحكم NEVO STORE</h1>
-  <p>أنت الآن مسجل كأدمن بجميع الصلاحيات.</p>
+<body>
+
+    <!-- نافذة تسجيل الدخول الخاصة بك -->
+    <div class="card" id="loginCard">
+        <h2>تسجيل دخول الأدمن 👑</h2>
+        <p style="font-size: 0.85rem; color: #94a3b8;">أدخل كلمة المرور الخاصة بك للوصول للوحة</p>
+        <input type="password" id="adminPass" placeholder="كلمة المرور">
+        <button onclick="login()">دخول</button>
+    </div>
+
+    <!-- لوحة التحكم بعد الدخول -->
+    <div class="card dashboard" id="dashCard">
+        <h2 style="text-align: center;">لوحة تحكم المالك 👑</h2>
+        <hr style="border-color: rgba(255,255,255,0.1); margin: 15px 0;">
+        <p>مرحباً بك! هذه اللوحة محمية ولا يمكن لأحد دخولها بدون كلمة السر.</p>
+    </div>
+
+    <script>
+        function login() {
+            const pass = document.getElementById('adminPass').value;
+            if (pass === 'nevo123') { // كلمة السر الافتراضية
+                document.getElementById('loginCard').style.display = 'none';
+                document.getElementById('dashCard').style.display = 'block';
+            } else {
+                alert('كلمة المرور غير صحيحة!');
+            }
+        }
+    </script>
 </body>
 </html>
