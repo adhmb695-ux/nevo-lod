@@ -3,17 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NEVO STORE - المتجر الرقمي الأول</title>
+    <title>NEVO STORE - المتجر الرقمي</title>
     <style>
         :root {
-            --bg-color: #0b0c10;
-            --card-bg: #12141c;
-            --accent-red: #e50914;
-            --accent-red-hover: #b80710;
-            --text-main: #ffffff;
-            --text-muted: #8c92a4;
-            --border-color: #1f2330;
-            --glow-red: rgba(229, 9, 20, 0.35);
+            --bg-dark: #080a0f;
+            --silver-glow: #d1d5db;
+            --silver-main: #e2e8f0;
+            --accent-blue: #38bdf8;
+            --card-bg: rgba(18, 24, 38, 0.65);
+            --border-silver: rgba(226, 232, 240, 0.15);
         }
 
         * {
@@ -24,122 +22,152 @@
         }
 
         body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
+            background: var(--bg-dark);
+            color: #ffffff;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
             padding: 20px;
-            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
         }
 
-        /* Top Navigation */
+        /* خلفية امواج متحركة باللون الفضي والأزرق */
+        .animated-bg {
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.08), transparent 50%),
+                        radial-gradient(circle at 20% 20%, rgba(226, 232, 240, 0.05), transparent 40%);
+            animation: rotateBg 20s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes rotateBg {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Top Navigation Bar */
         .top-nav {
             display: flex;
-            gap: 10px;
-            margin-bottom: 25px;
+            gap: 12px;
+            margin-bottom: 30px;
             flex-wrap: wrap;
             justify-content: center;
+            z-index: 10;
         }
 
         .nav-btn {
             background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            color: var(--text-main);
-            padding: 8px 16px;
+            border: 1px solid var(--border-silver);
+            color: #fff;
+            padding: 8px 18px;
             border-radius: 20px;
             cursor: pointer;
             font-size: 0.85rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
             text-decoration: none;
-            transition: 0.3s;
-        }
-
-        .nav-btn.primary {
-            background: var(--accent-red);
-            border-color: var(--accent-red);
-            box-shadow: 0 0 10px var(--glow-red);
         }
 
         .nav-btn:hover {
-            border-color: var(--accent-red);
+            border-color: var(--silver-main);
+            box-shadow: 0 0 12px rgba(226, 232, 240, 0.2);
         }
 
-        /* Container Layout */
+        .nav-btn.admin-link {
+            border-color: rgba(56, 189, 248, 0.4);
+            color: var(--accent-blue);
+        }
+
         .main-wrapper {
             width: 100%;
-            max-width: 900px;
+            max-width: 850px;
             display: flex;
             flex-direction: column;
-            gap: 40px;
+            gap: 35px;
+            z-index: 10;
         }
 
-        /* AI Section */
+        /* Logo Branding Area */
+        .brand-header {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .logo-container {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            padding: 5px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.4), rgba(255,255,255,0.05));
+            box-shadow: 0 0 25px rgba(226, 232, 240, 0.15);
+            animation: floatLogo 4s ease-in-out infinite;
+            margin-bottom: 15px;
+        }
+
+        .logo-container img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        @keyframes floatLogo {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .brand-header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: linear-gradient(180deg, #ffffff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* AI Glass Card */
         .ai-card {
             background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
+            border: 1px solid var(--border-silver);
+            backdrop-filter: blur(12px);
+            border-radius: 18px;
             padding: 20px;
-            box-shadow: 0 0 20px rgba(0,0,0,0.8);
-            position: relative;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
         }
 
         .ai-header {
             display: flex;
-            align-items: center;
             justify-content: space-between;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 12px;
-            margin-bottom: 15px;
-        }
-
-        .ai-status {
-            display: flex;
             align-items: center;
-            gap: 8px;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-
-        .dot {
-            width: 8px;
-            height: 8px;
-            background-color: #10b981;
-            border-radius: 50%;
+            border-bottom: 1px solid var(--border-silver);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
         }
 
         .chat-box {
-            min-height: 120px;
-            background: rgba(0, 0, 0, 0.2);
+            min-height: 100px;
+            background: rgba(0, 0, 0, 0.3);
             border-radius: 10px;
-            padding: 15px;
-            margin-bottom: 15px;
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-
-        .prompt-chips {
-            display: flex;
-            gap: 8px;
-            overflow-x: auto;
-            padding-bottom: 10px;
-            margin-bottom: 10px;
-        }
-
-        .chip {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--border-color);
-            padding: 6px 12px;
-            border-radius: 12px;
-            font-size: 0.8rem;
-            white-space: nowrap;
-            cursor: pointer;
+            padding: 12px;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: #cbd5e1;
         }
 
         .chat-input-wrapper {
             display: flex;
             gap: 10px;
-            background: rgba(0,0,0,0.4);
-            border: 1px solid var(--border-color);
+            background: rgba(0,0,0,0.5);
+            border: 1px solid var(--border-silver);
             border-radius: 10px;
             padding: 8px 12px;
         }
@@ -152,9 +180,9 @@
             width: 100%;
         }
 
-        .btn-ticket-trigger {
-            background: var(--accent-red);
-            color: #fff;
+        .btn-action {
+            background: linear-gradient(135deg, #e2e8f0 0%, #64748b 100%);
+            color: #000;
             border: none;
             padding: 8px 16px;
             border-radius: 8px;
@@ -162,59 +190,22 @@
             font-weight: bold;
             font-size: 0.85rem;
             white-space: nowrap;
+            transition: 0.3s;
         }
 
-        /* Hero Banner */
-        .hero {
-            text-align: center;
+        .btn-action:hover {
+            opacity: 0.9;
+            box-shadow: 0 0 10px rgba(226, 232, 240, 0.4);
         }
 
-        .hero h1 {
-            font-size: 2.8rem;
-            font-weight: 900;
-            letter-spacing: 2px;
-            margin-bottom: 10px;
-            text-shadow: 0 0 15px var(--glow-red);
-        }
-
-        .hero p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-bottom: 20px;
-        }
-
-        .hero-btns {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-        }
-
-        .btn-action {
-            background: var(--accent-red);
-            color: #fff;
-            padding: 10px 24px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: bold;
-            box-shadow: 0 0 15px var(--glow-red);
-        }
-
-        .btn-secondary {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            color: #fff;
-            padding: 10px 24px;
-            border-radius: 8px;
-            text-decoration: none;
-        }
-
-        /* Ticket Form Section */
+        /* Ticket Form */
         .ticket-section {
             background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 30px;
-            display: none; /* ينفتح عند الضغط على فتح تذكرة */
+            border: 1px solid var(--border-silver);
+            backdrop-filter: blur(12px);
+            border-radius: 18px;
+            padding: 25px;
+            display: none;
         }
 
         .ticket-section.active {
@@ -222,167 +213,116 @@
         }
 
         .form-group {
-            margin-bottom: 18px;
+            margin-bottom: 15px;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 6px;
         }
 
         .form-group label {
             font-size: 0.85rem;
-            color: var(--text-muted);
+            color: #94a3b8;
         }
 
         .form-group input, .form-group select, .form-group textarea {
-            background: rgba(0, 0, 0, 0.3);
-            border: 1px solid var(--border-color);
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--border-silver);
             border-radius: 8px;
             padding: 10px;
             color: #fff;
             outline: none;
         }
 
-        .btn-submit {
-            background: var(--accent-red);
-            color: #fff;
-            border: none;
-            padding: 12px;
-            border-radius: 8px;
-            width: 100%;
-            font-weight: bold;
-            cursor: pointer;
-            box-shadow: 0 0 15px var(--glow-red);
-        }
-
-        /* Store Products Grid */
-        .products-section h2 {
-            font-size: 1.2rem;
-            margin-bottom: 15px;
-            border-right: 3px solid var(--accent-red);
-            padding-right: 10px;
-        }
-
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
             gap: 15px;
         }
 
         .product-card {
             background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 15px;
+            border: 1px solid var(--border-silver);
+            backdrop-filter: blur(10px);
+            border-radius: 14px;
+            padding: 18px;
             text-align: center;
-        }
-
-        .product-card h3 {
-            font-size: 1rem;
-            margin-bottom: 8px;
-        }
-
-        .product-card p {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            margin-bottom: 12px;
         }
     </style>
 </head>
 <body>
 
-    <!-- Top Nav -->
+    <div class="animated-bg"></div>
+
+    <!-- Navigation -->
     <div class="top-nav">
-        <button class="nav-btn primary">Get Started 🚀</button>
-        <button class="nav-btn" onclick="toggleTicket()">نظام التذاكر الذكي ⚡</button>
-        <button class="nav-btn" onclick="toggleTicket()">فتح تذكرة 🎫</button>
-        <button class="nav-btn">حل المشاكل 🛠️</button>
+        <a href="/login" class="nav-btn">الرئيسية 🏠</a>
+        <button class="nav-btn" onclick="toggleTicket()">فتح تذكرة دعم 🎫</button>
+        <a href="/admin" class="nav-btn admin-link">دخول الأدمن 👑</a>
     </div>
 
     <div class="main-wrapper">
 
-        <!-- AI Assistant Box -->
+        <!-- Logo & Title -->
+        <div class="brand-header">
+            <div class="logo-container">
+                <img src="0f762231-7f19-47e4-86f7-527fb45a7412-removebg-preview.png" alt="Nevo Logo" onerror="this.src='https://via.placeholder.com/120'">
+            </div>
+            <h1>NEVO STORE</h1>
+            <p style="color: #94a3b8; font-size: 0.9rem;">المتجر الرقمي والحلول البرمجية المتكاملة</p>
+        </div>
+
+        <!-- AI Assistant -->
         <div class="ai-card">
             <div class="ai-header">
-                <strong>NEVO STORE AI <span style="color:var(--accent-red); font-size: 0.7rem;">PRO</span></strong>
-                <div class="ai-status">
-                    <div class="dot"></div>
-                    <span>متصل - جاهز للمساعدة مرن ودقيق</span>
-                </div>
+                <strong style="color: var(--silver-main);">Nevo AI Assistant 🤖</strong>
+                <span style="font-size: 0.8rem; color: #10b981;">● متصل تلقائياً</span>
             </div>
-
-            <div class="chat-box" id="chatBox">
-                هلا والله 👋 أنا <strong>Nevo Store AI</strong>. اسألني عن أي لودر، أو حل لمشكلة، أو اطلب تحويلك للتذاكر مباشرة!
+            <div class="chat-box">
+                مرحباً بك في متجر Nevo! يمكنك الاستفسار عن اللودرات أو فتح تذكرة دعم فورية للحصول على المساعدة.
             </div>
-
-            <div class="prompt-chips">
-                <div class="chip">🛡️ كيف أطفي الحماية؟</div>
-                <div class="chip">⚡ أي لودر أفضل لـ MW3؟</div>
-                <div class="chip">📲 كيف أشترك؟</div>
-                <div class="chip">❌ اللودر ما يفتح</div>
-            </div>
-
             <div class="chat-input-wrapper">
-                <input type="text" placeholder="اكتب مشكلتك هنا..." id="userInput">
-                <button class="btn-ticket-trigger" onclick="toggleTicket()">فتح تذكرة دعم 🎟️</button>
+                <input type="text" placeholder="اسأل الذكاء الاصطناعي هنا...">
+                <button class="btn-action" onclick="toggleTicket()">فتح تذكرة 🎫</button>
             </div>
         </div>
 
-        <!-- Main Store Branding -->
-        <div class="hero">
-            <h1>NEVO STORE</h1>
-            <p>الخيار الأول للحلول البرمجية والخدمات الرقمية</p>
-            <div class="hero-btns">
-                <a href="#" class="btn-action">دخول سيرفر الديسكورد</a>
-                <a href="#" class="btn-secondary">مواقع دخول المشتركين</a>
-            </div>
-        </div>
-
-        <!-- Ticket Creation Form -->
+        <!-- Ticket System -->
         <div class="ticket-section" id="ticketForm">
-            <h2 style="text-align: center; margin-bottom: 20px;">فتح تذكرة دعم جديدة 🎫</h2>
+            <h2 style="margin-bottom: 15px; font-size: 1.2rem;">إنشاء تذكرة دعم جديدة</h2>
             <form onsubmit="event.preventDefault(); alert('تم إرسال التذكرة بنجاح!');">
                 <div class="form-group">
-                    <label>اسمك أو معرف الديسكورد</label>
-                    <input type="text" placeholder="مثال: user#1234" required>
-                </div>
-                <div class="form-group">
-                    <label>وسيلة التواصل (الإيميل / الديسكورد)</label>
-                    <input type="text" placeholder="name@example.com" required>
+                    <label>معرف الديسكورد / الاسم</label>
+                    <input type="text" placeholder="user#0000" required>
                 </div>
                 <div class="form-group">
                     <label>القسم</label>
                     <select>
                         <option>مشكلة في اللودر</option>
-                        <option>استفسار قبل الشراء</option>
-                        <option>الدعم الفني العام</option>
+                        <option>دعم الشراء والاشتراكات</option>
+                        <option>استفسار عام</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <label>وصف المشكلة</label>
-                    <textarea rows="4" placeholder="اشرح مشكلتك بالتفصيل..." required></textarea>
+                    <label>تفاصيل المشكلة</label>
+                    <textarea rows="3" placeholder="اكتب مشكلتك..." required></textarea>
                 </div>
-                <button type="submit" class="btn-submit">إرسال التذكرة 🚀</button>
+                <button type="submit" class="btn-action" style="width: 100%; padding: 12px;">إرسال التذكرة 🚀</button>
             </form>
         </div>
 
-        <!-- Products List -->
-        <div class="products-section">
-            <h2>أحدث اللودرات والخدمات</h2>
+        <!-- Product Display -->
+        <div>
+            <h3 style="margin-bottom: 15px; color: var(--silver-main);">اللودرات والخدمات المتاحة</h3>
             <div class="grid">
                 <div class="product-card">
-                    <h3>PRIME كرسي</h3>
-                    <p>دعم كامل وتحديثات مستمرة</p>
-                    <button class="nav-btn primary" style="width:100%">تحميل الآن</button>
+                    <h4 style="margin-bottom: 8px;">PRIME Loader</h4>
+                    <p style="font-size: 0.8rem; color: #94a3b8; margin-bottom: 12px;">حماية متقدمة وأداء عالي</p>
+                    <button class="btn-action" style="width: 100%;">تحميل</button>
                 </div>
                 <div class="product-card">
-                    <h3>EAZY كرسي</h3>
-                    <p>إعداد مخصص وتشغيل فوري</p>
-                    <button class="nav-btn primary" style="width:100%">تحميل الآن</button>
-                </div>
-                <div class="product-card">
-                    <h3>TOOL كرسي</h3>
-                    <p>اختيار ممتاز وأداء عالي</p>
-                    <button class="nav-btn primary" style="width:100%">تحميل الآن</button>
+                    <h4 style="margin-bottom: 8px;">EAZY Loader</h4>
+                    <p style="font-size: 0.8rem; color: #94a3b8; margin-bottom: 12px;">تشغيل سريع بدون تعقيد</p>
+                    <button class="btn-action" style="width: 100%;">تحميل</button>
                 </div>
             </div>
         </div>
